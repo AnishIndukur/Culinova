@@ -16,6 +16,21 @@ struct GenerableScannedItem {
 
     @Guide(description: "The category: Dairy, Produce, Meat, Pantry, Frozen, Beverages, or Other")
     var category: String
+
+    @Guide(description: "Estimated shelf life in days for this specific item based on typical storage. Be precise: chicken breast=2, bananas=5, canned beans=730, milk=7, eggs=28, bread=5, ground beef=2, lettuce=5, apples=21, yogurt=14")
+    var estimatedShelfLifeDays: Int
+
+    @Guide(description: "Suggested storage location: Fridge, Freezer, Pantry, or Counter")
+    var suggestedStorage: String
+}
+
+@Generable
+struct ShelfLifeResponse {
+    @Guide(description: "Estimated shelf life in days. Be specific to the exact item, not just the category. Examples: chicken breast=2, whole milk=7, canned tuna=730, fresh salmon=2, apples=21, bananas=5, bread=5, butter=30, yogurt=14, eggs=28, lettuce=5, carrots=21, ground beef=2")
+    var days: Int
+
+    @Guide(description: "Best storage location: Fridge, Freezer, Pantry, or Counter")
+    var storage: String
 }
 
 @Generable
@@ -82,6 +97,8 @@ public final class LLMService: LLMServiceProtocol, @unchecked Sendable {
             Categorize each item into: Dairy, Produce, Meat, Pantry, Frozen, Beverages, or Other.
             If quantity is not clear, default to 1.
             If unit is not clear, default to "count".
+            For each item, estimate the shelf life in days and suggest the best storage location.
+            Be very specific with shelf life: chicken breast=2 days, milk=7 days, canned beans=730 days, bananas=5 days, eggs=28 days.
             """)
         self.receiptSession = session
 
@@ -94,9 +111,25 @@ public final class LLMService: LLMServiceProtocol, @unchecked Sendable {
                 name: item.name,
                 quantity: item.quantity,
                 unit: item.unit,
-                category: item.category
+                category: item.category,
+                estimatedShelfLifeDays: item.estimatedShelfLifeDays,
+                suggestedStorage: item.suggestedStorage
             )
         }
+    }
+
+    public func estimateShelfLife(itemName: String, category: String) async throws -> (days: Int, storage: String) {
+        let session = LanguageModelSession(instructions: """
+            You are a food shelf life expert. Estimate how many days a specific grocery item will last \
+            and where it should be stored. Be very precise for the specific item, not just the category.
+            Examples: chicken breast=2 days (Fridge), whole milk=7 days (Fridge), canned tuna=730 days (Pantry), \
+            bananas=5 days (Counter), eggs=28 days (Fridge), bread=5 days (Counter), ground beef=2 days (Fridge), \
+            apples=21 days (Fridge), butter=30 days (Fridge), lettuce=5 days (Fridge), rice=365 days (Pantry).
+            """)
+
+        let prompt = "Estimate the shelf life for: \(itemName) (category: \(category))"
+        let response = try await session.respond(to: prompt, generating: ShelfLifeResponse.self)
+        return (days: response.content.days, storage: response.content.storage)
     }
 
     public func generateRecipes(from ingredients: [String], cuisine: String?, mealType: String?) async throws -> [RecipeData] {
@@ -155,6 +188,10 @@ public final class LLMService: LLMServiceProtocol, @unchecked Sendable {
     }
 
     public func generateRecipes(from ingredients: [String], cuisine: String?, mealType: String?) async throws -> [RecipeData] {
+        throw LLMError.unavailable
+    }
+
+    public func estimateShelfLife(itemName: String, category: String) async throws -> (days: Int, storage: String) {
         throw LLMError.unavailable
     }
 }

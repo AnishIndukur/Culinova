@@ -23,6 +23,21 @@ struct InventoryServiceTests {
         #expect(item.category == "Dairy")
     }
 
+    @Test("Add item with expiry and storage")
+    @MainActor func addItemWithExpiry() throws {
+        let expiry = Calendar.current.date(byAdding: .day, value: 7, to: Date())!
+        let item = try service.add(
+            name: "Milk",
+            quantity: 1,
+            unit: "gallon",
+            category: "Dairy",
+            storageLocation: "Fridge",
+            expiryDate: expiry
+        )
+        #expect(item.storageLocation == "Fridge")
+        #expect(item.expiryDate != nil)
+    }
+
     @Test("Fetch all returns added items")
     @MainActor func fetchAll() throws {
         try service.add(name: "Milk", quantity: 1, unit: "gallon", category: "Dairy")
@@ -32,16 +47,19 @@ struct InventoryServiceTests {
         #expect(items.count == 2)
     }
 
-    @Test("Update item changes fields")
+    @Test("Update item changes fields including expiry")
     @MainActor func updateItem() throws {
         let item = try service.add(name: "Butter", quantity: 1, unit: "count", category: "Dairy")
-        try service.update(item, name: "Unsalted Butter", quantity: 2, unit: "lb", category: "Dairy")
+        let newExpiry = Calendar.current.date(byAdding: .day, value: 30, to: Date())!
+        try service.update(item, name: "Unsalted Butter", quantity: 2, unit: "lb", category: "Dairy", storageLocation: "Fridge", expiryDate: newExpiry)
 
         let items = try service.fetchAll()
         let updated = try #require(items.first { $0.id == item.id })
         #expect(updated.name == "Unsalted Butter")
         #expect(updated.quantity == 2)
         #expect(updated.unit == "lb")
+        #expect(updated.storageLocation == "Fridge")
+        #expect(updated.expiryDate != nil)
         #expect(updated.dateModified != nil)
     }
 
@@ -67,16 +85,27 @@ struct InventoryServiceTests {
         #expect(all.count == 3)
     }
 
-    @Test("Add from scanned items bulk inserts")
+    @Test("Add from scanned items with expiry estimation")
     @MainActor func addFromScannedItems() throws {
         let scanned = [
-            ScannedItem(name: "Apples", quantity: 6, unit: "count", category: "Produce"),
-            ScannedItem(name: "Bananas", quantity: 1, unit: "bunch", category: "Produce"),
+            ScannedItem(name: "Apples", quantity: 6, unit: "count", category: "Produce", estimatedShelfLifeDays: 21, suggestedStorage: "Fridge"),
+            ScannedItem(name: "Bananas", quantity: 1, unit: "bunch", category: "Produce", estimatedShelfLifeDays: 5, suggestedStorage: "Counter"),
             ScannedItem(name: "Cheddar", quantity: 200, unit: "g", category: "Dairy"),
         ]
         try service.addFromScannedItems(scanned)
 
         let items = try service.fetchAll()
         #expect(items.count == 3)
+
+        let apples = try #require(items.first { $0.name == "Apples" })
+        #expect(apples.storageLocation == "Fridge")
+        #expect(apples.expiryDate != nil)
+
+        let bananas = try #require(items.first { $0.name == "Bananas" })
+        #expect(bananas.storageLocation == "Counter")
+
+        // Cheddar should get fallback estimation
+        let cheddar = try #require(items.first { $0.name == "Cheddar" })
+        #expect(cheddar.expiryDate != nil)
     }
 }

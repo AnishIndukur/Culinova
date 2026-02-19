@@ -78,7 +78,18 @@ public final class PersistenceController: Sendable {
         iiDateModified.attributeType = .dateAttributeType
         iiDateModified.isOptional = true
 
-        inventoryItem.properties = [iiId, iiName, iiQuantity, iiUnit, iiCategory, iiDateAdded, iiDateModified]
+        let iiExpiryDate = NSAttributeDescription()
+        iiExpiryDate.name = "expiryDate"
+        iiExpiryDate.attributeType = .dateAttributeType
+        iiExpiryDate.isOptional = true
+
+        let iiStorageLocation = NSAttributeDescription()
+        iiStorageLocation.name = "storageLocation"
+        iiStorageLocation.attributeType = .stringAttributeType
+        iiStorageLocation.isOptional = false
+        iiStorageLocation.defaultValue = "Fridge"
+
+        inventoryItem.properties = [iiId, iiName, iiQuantity, iiUnit, iiCategory, iiDateAdded, iiDateModified, iiExpiryDate, iiStorageLocation]
 
         // MARK: Recipe Entity
         let recipe = NSEntityDescription()

@@ -9,4 +9,6 @@ public class InventoryItem: NSManagedObject, Identifiable {
     @NSManaged public var category: String
     @NSManaged public var dateAdded: Date
     @NSManaged public var dateModified: Date?
+    @NSManaged public var expiryDate: Date?
+    @NSManaged public var storageLocation: String
 }
