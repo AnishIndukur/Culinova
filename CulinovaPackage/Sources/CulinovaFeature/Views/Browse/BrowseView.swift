@@ -24,6 +24,13 @@ public struct BrowseView: View {
             }
             .navigationTitle("Browse Recipes")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        viewModel.showGenerateSheet = true
+                    } label: {
+                        Image(systemName: "sparkles")
+                    }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         viewModel.showFilterSheet = true
@@ -39,6 +46,11 @@ public struct BrowseView: View {
                     cuisines: viewModel.availableCuisines,
                     mealTypes: viewModel.availableMealTypes
                 )
+            }
+            .sheet(isPresented: $viewModel.showGenerateSheet) {
+                viewModel.loadAndScore()
+            } content: {
+                GenerateRecipeSheet(viewModel: viewModel)
             }
             .onAppear {
                 viewModel.loadAndScore()
