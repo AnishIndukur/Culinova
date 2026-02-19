@@ -8,8 +8,14 @@ struct CulinovaApp: App {
     var body: some Scene {
         WindowGroup {
             TabView {
+                Tab("Scan", systemImage: "camera") {
+                    ScanView(context: persistence.container.viewContext)
+                }
                 Tab("Inventory", systemImage: "list.bullet") {
                     InventoryListView(context: persistence.container.viewContext)
+                }
+                Tab("Browse", systemImage: "fork.knife") {
+                    BrowseView(context: persistence.container.viewContext)
                 }
             }
             .environment(\.managedObjectContext, persistence.container.viewContext)
