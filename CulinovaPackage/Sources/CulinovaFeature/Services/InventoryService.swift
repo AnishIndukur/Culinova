@@ -9,7 +9,7 @@ public final class InventoryService {
     }
 
     public func fetchAll() throws -> [InventoryItem] {
-        let request = InventoryItem.fetchRequest()
+        let request = InventoryItem.sortedFetchRequest()
         return try context.fetch(request)
     }
 
@@ -35,7 +35,7 @@ public final class InventoryService {
     }
 
     public func search(query: String) throws -> [InventoryItem] {
-        let request = InventoryItem.fetchRequest()
+        let request = InventoryItem.sortedFetchRequest()
         if !query.isEmpty {
             request.predicate = NSPredicate(format: "name CONTAINS[cd] %@", query)
         }

@@ -27,9 +27,17 @@ public enum SeedRecipeLoader {
     public static func seedIfNeeded(context: NSManagedObjectContext) {
         guard !UserDefaults.standard.bool(forKey: seededKey) else { return }
 
-        guard let url = Bundle.module.url(forResource: "SeedRecipes", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let seeds = try? JSONDecoder().decode([SeedRecipe].self, from: data) else {
+        guard let url = Bundle.module.url(forResource: "SeedRecipes", withExtension: "json") else {
+            assertionFailure("SeedRecipes.json not found in bundle")
+            return
+        }
+
+        let seeds: [SeedRecipe]
+        do {
+            let data = try Data(contentsOf: url)
+            seeds = try JSONDecoder().decode([SeedRecipe].self, from: data)
+        } catch {
+            assertionFailure("Failed to decode SeedRecipes.json: \(error)")
             return
         }
 

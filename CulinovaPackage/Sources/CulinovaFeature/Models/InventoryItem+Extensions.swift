@@ -19,7 +19,7 @@ extension InventoryItem {
         return item
     }
 
-    public static func fetchRequest(sortedBy key: String = "name", ascending: Bool = true) -> NSFetchRequest<InventoryItem> {
+    public static func sortedFetchRequest(by key: String = "name", ascending: Bool = true) -> NSFetchRequest<InventoryItem> {
         let request = NSFetchRequest<InventoryItem>(entityName: "InventoryItem")
         request.sortDescriptors = [NSSortDescriptor(key: key, ascending: ascending)]
         return request

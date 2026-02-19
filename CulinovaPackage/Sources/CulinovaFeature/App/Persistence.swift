@@ -6,6 +6,8 @@ public final class PersistenceController: Sendable {
 
     public let container: NSPersistentContainer
 
+    // Safety: The model is created once at static init time and never mutated afterward.
+    // NSManagedObjectModel becomes immutable once used by a persistent store coordinator.
     nonisolated(unsafe) private static let model: NSManagedObjectModel = createManagedObjectModel()
 
     public init(inMemory: Bool = false) {

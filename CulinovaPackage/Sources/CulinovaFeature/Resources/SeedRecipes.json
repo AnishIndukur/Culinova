@@ -115,7 +115,7 @@
   },
   {
     "name": "Greek Salad",
-    "cuisine": "Italian",
+    "cuisine": "Greek",
     "mealType": "Lunch",
     "servings": 4,
     "instructions": "1. Dice cucumber, tomatoes, and red onion into bite-sized pieces.\n2. Halve the Kalamata olives.\n3. Cut feta cheese into cubes.\n4. Combine vegetables in a large bowl.\n5. Drizzle with olive oil and red wine vinegar.\n6. Season with oregano, salt, and pepper.\n7. Toss gently and serve.",
@@ -313,6 +313,21 @@
       {"name": "garlic", "quantity": 3, "unit": "count"},
       {"name": "spinach", "quantity": 100, "unit": "g"},
       {"name": "rice", "quantity": 300, "unit": "g"}
+    ]
+  },
+  {
+    "name": "Hummus with Pita Chips",
+    "cuisine": "Mediterranean",
+    "mealType": "Snack",
+    "servings": 4,
+    "instructions": "1. Drain and rinse chickpeas.\n2. Add chickpeas, tahini, lemon juice, garlic, and olive oil to a food processor.\n3. Blend until smooth, adding water as needed for consistency.\n4. Season with salt and cumin.\n5. Cut pita bread into triangles and brush with olive oil.\n6. Bake pita chips at 375°F for 8-10 minutes until crispy.\n7. Serve hummus drizzled with olive oil and paprika alongside warm pita chips.",
+    "ingredients": [
+      {"name": "chickpeas", "quantity": 400, "unit": "g"},
+      {"name": "tahini", "quantity": 3, "unit": "tbsp"},
+      {"name": "lemon", "quantity": 1, "unit": "count"},
+      {"name": "garlic", "quantity": 2, "unit": "count"},
+      {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+      {"name": "pita bread", "quantity": 4, "unit": "count"}
     ]
   }
 ]

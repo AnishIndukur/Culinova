@@ -28,7 +28,7 @@ extension Recipe {
         return set.sorted { $0.name < $1.name }
     }
 
-    public static func fetchRequest(sortedBy key: String = "name", ascending: Bool = true) -> NSFetchRequest<Recipe> {
+    public static func sortedFetchRequest(by key: String = "name", ascending: Bool = true) -> NSFetchRequest<Recipe> {
         let request = NSFetchRequest<Recipe>(entityName: "Recipe")
         request.sortDescriptors = [NSSortDescriptor(key: key, ascending: ascending)]
         return request

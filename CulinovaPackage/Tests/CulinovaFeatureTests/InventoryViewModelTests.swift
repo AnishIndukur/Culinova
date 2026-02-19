@@ -39,6 +39,17 @@ struct InventoryViewModelTests {
         #expect(viewModel.items.isEmpty)
     }
 
+    @Test("Update item changes fields")
+    @MainActor func updateItem() {
+        viewModel.addItem(name: "Butter", quantity: 1, unit: "count", category: "Dairy")
+        let item = viewModel.items.first!
+        viewModel.updateItem(item, name: "Unsalted Butter", quantity: 2, unit: "lb", category: "Dairy")
+
+        #expect(viewModel.items.first?.name == "Unsalted Butter")
+        #expect(viewModel.items.first?.quantity == 2)
+        #expect(viewModel.items.first?.unit == "lb")
+    }
+
     @Test("Search text filters items")
     @MainActor func searchFilters() {
         viewModel.addItem(name: "Chicken Breast", quantity: 500, unit: "g", category: "Meat")

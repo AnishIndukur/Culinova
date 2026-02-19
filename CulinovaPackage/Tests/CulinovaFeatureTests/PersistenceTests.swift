@@ -22,7 +22,7 @@ struct PersistenceTests {
         )
         try context.save()
 
-        let request = InventoryItem.fetchRequest()
+        let request = InventoryItem.sortedFetchRequest()
         let items = try context.fetch(request)
 
         #expect(items.count == 1)
@@ -47,7 +47,7 @@ struct PersistenceTests {
         RecipeIngredient.create(in: context, name: "tomato sauce", quantity: 100, unit: "ml", recipe: recipe)
         try context.save()
 
-        let request = Recipe.fetchRequest()
+        let request = Recipe.sortedFetchRequest()
         let recipes = try context.fetch(request)
 
         #expect(recipes.count == 1)
@@ -84,7 +84,7 @@ struct PersistenceTests {
         SeedRecipeLoader.resetSeedFlag()
         SeedRecipeLoader.seedIfNeeded(context: context)
 
-        let request = Recipe.fetchRequest()
+        let request = Recipe.sortedFetchRequest()
         let recipes = try context.fetch(request)
 
         #expect(recipes.count >= 15)
