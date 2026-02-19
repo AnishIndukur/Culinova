@@ -10,59 +10,45 @@ public struct BrowseView: View {
     }
 
     public var body: some View {
-        NavigationStack {
-            Group {
-                if viewModel.scoredRecipes.isEmpty {
-                    ContentUnavailableView(
-                        "No Recipes Yet",
-                        systemImage: "fork.knife",
-                        description: Text("Add items to your inventory to see recipe matches.")
-                    )
-                } else {
-                    scrollContent
-                }
-            }
-            .navigationTitle("Browse Recipes")
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        viewModel.showGenerateSheet = true
-                    } label: {
-                        Image(systemName: "sparkles")
-                    }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        viewModel.showFilterSheet = true
-                    } label: {
-                        Image(systemName: "line.3.horizontal.decrease.circle")
-                    }
-                }
-            }
-            .sheet(isPresented: $viewModel.showFilterSheet) {
-                FilterSheet(
-                    selectedCuisine: $viewModel.selectedCuisine,
-                    selectedMealType: $viewModel.selectedMealType,
-                    cuisines: viewModel.availableCuisines,
-                    mealTypes: viewModel.availableMealTypes
+        Group {
+            if viewModel.scoredRecipes.isEmpty {
+                ContentUnavailableView(
+                    "No Recipes Yet",
+                    systemImage: "fork.knife",
+                    description: Text("Add items to your inventory to see recipe matches.")
                 )
+            } else {
+                scrollContent
             }
-            .sheet(isPresented: $viewModel.showGenerateSheet) {
-                viewModel.loadAndScore()
-            } content: {
-                GenerateRecipeSheet(viewModel: viewModel)
+        }
+        .navigationTitle("Curated Recipes")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    viewModel.showFilterSheet = true
+                } label: {
+                    Image(systemName: "line.3.horizontal.decrease.circle")
+                }
             }
-            .onAppear {
-                viewModel.loadAndScore()
-            }
-            .alert("Error", isPresented: .init(
-                get: { viewModel.errorMessage != nil },
-                set: { if !$0 { viewModel.errorMessage = nil } }
-            )) {
-                Button("OK") { viewModel.errorMessage = nil }
-            } message: {
-                Text(viewModel.errorMessage ?? "")
-            }
+        }
+        .sheet(isPresented: $viewModel.showFilterSheet) {
+            FilterSheet(
+                selectedCuisine: $viewModel.selectedCuisine,
+                selectedMealType: $viewModel.selectedMealType,
+                cuisines: viewModel.availableCuisines,
+                mealTypes: viewModel.availableMealTypes
+            )
+        }
+        .onAppear {
+            viewModel.loadAndScore()
+        }
+        .alert("Error", isPresented: .init(
+            get: { viewModel.errorMessage != nil },
+            set: { if !$0 { viewModel.errorMessage = nil } }
+        )) {
+            Button("OK") { viewModel.errorMessage = nil }
+        } message: {
+            Text(viewModel.errorMessage ?? "")
         }
     }
 
@@ -90,8 +76,7 @@ public struct BrowseView: View {
 
     private func recipeCard(_ scored: ScoredRecipe) -> some View {
         HStack(spacing: 12) {
-            if let imageName = scored.recipe.imageName,
-               let uiImage = UIImage(named: imageName) {
+            if let uiImage = thumbnailImage(for: scored.recipe) {
                 Image(uiImage: uiImage)
                     .resizable()
                     .aspectRatio(contentMode: .fill)
@@ -136,6 +121,16 @@ public struct BrowseView: View {
                 .font(.caption2.bold())
         }
         .frame(width: 44, height: 44)
+    }
+
+    private func thumbnailImage(for recipe: Recipe) -> UIImage? {
+        if let data = recipe.imageData, let img = UIImage(data: data) {
+            return img
+        }
+        if let name = recipe.imageName {
+            return UIImage(named: name)
+        }
+        return nil
     }
 
     private func matchColor(_ percent: Double) -> Color {

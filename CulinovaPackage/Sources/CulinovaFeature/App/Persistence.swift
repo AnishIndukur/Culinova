@@ -181,7 +181,13 @@ public final class PersistenceController: Sendable {
         rImageName.attributeType = .stringAttributeType
         rImageName.isOptional = true
 
-        recipe.properties = [rId, rName, rCuisine, rMealType, rInstructions, rServings, rIsGenerated, rDateCreated, rImageName, recipeToIngredients]
+        let rImageData = NSAttributeDescription()
+        rImageData.name = "imageData"
+        rImageData.attributeType = .binaryDataAttributeType
+        rImageData.isOptional = true
+        rImageData.allowsExternalBinaryDataStorage = true
+
+        recipe.properties = [rId, rName, rCuisine, rMealType, rInstructions, rServings, rIsGenerated, rDateCreated, rImageName, rImageData, recipeToIngredients]
         recipeIngredient.properties = [riId, riName, riQuantity, riUnit, ingredientToRecipe]
 
         model.entities = [inventoryItem, recipe, recipeIngredient]

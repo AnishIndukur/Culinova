@@ -110,4 +110,19 @@ struct MatchingEngineTests {
         let results = MatchingEngine.score(recipes: [recipe], against: [])
         #expect(results[0].matchPercent == 0.0)
     }
+
+    @Test("Default pantry items count as matched even with empty inventory")
+    func defaultPantryItems() {
+        let recipe = Recipe.create(in: context, name: "Salted Eggs", cuisine: "American", mealType: "Breakfast", instructions: "Cook.")
+        RecipeIngredient.create(in: context, name: "eggs", quantity: 2, unit: "count", recipe: recipe)
+        RecipeIngredient.create(in: context, name: "salt", quantity: 1, unit: "tsp", recipe: recipe)
+        RecipeIngredient.create(in: context, name: "butter", quantity: 1, unit: "tbsp", recipe: recipe)
+        RecipeIngredient.create(in: context, name: "pepper", quantity: 1, unit: "tsp", recipe: recipe)
+
+        // Only eggs in inventory — salt, butter, pepper are default pantry items
+        let inv = InventoryItem.create(in: context, name: "eggs")
+        let results = MatchingEngine.score(recipes: [recipe], against: [inv])
+        #expect(results[0].matchPercent == 100.0)
+        #expect(results[0].missingIngredients.isEmpty)
+    }
 }

@@ -37,7 +37,8 @@ public final class RecipeService {
             mealType: data.mealType,
             instructions: data.instructions,
             servings: Int16(data.servings),
-            isGenerated: data.isGenerated
+            isGenerated: data.isGenerated,
+            imageData: data.imageData
         )
         for ing in data.ingredients {
             RecipeIngredient.create(
@@ -50,6 +51,12 @@ public final class RecipeService {
         }
         try context.save()
         return recipe
+    }
+
+    public func fetchSavedRecipes() throws -> [Recipe] {
+        let request = Recipe.sortedFetchRequest(by: "dateCreated", ascending: false)
+        request.predicate = NSPredicate(format: "isGenerated == YES")
+        return try context.fetch(request)
     }
 
     public func delete(_ recipe: Recipe) throws {

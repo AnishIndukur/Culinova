@@ -11,5 +11,6 @@ public class Recipe: NSManagedObject, Identifiable {
     @NSManaged public var isGenerated: Bool
     @NSManaged public var dateCreated: Date
     @NSManaged public var imageName: String?
+    @NSManaged public var imageData: Data?
     @NSManaged public var ingredients: NSSet?
 }

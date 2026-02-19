@@ -14,8 +14,8 @@ struct CulinovaApp: App {
                 Tab("Inventory", systemImage: "list.bullet") {
                     InventoryListView(context: persistence.container.viewContext)
                 }
-                Tab("Browse", systemImage: "fork.knife") {
-                    BrowseView(context: persistence.container.viewContext)
+                Tab("Recipes", systemImage: "fork.knife") {
+                    RecipesTabView(context: persistence.container.viewContext)
                 }
             }
             .environment(\.managedObjectContext, persistence.container.viewContext)

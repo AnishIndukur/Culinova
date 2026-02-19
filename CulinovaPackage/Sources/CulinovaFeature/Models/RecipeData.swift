@@ -8,6 +8,7 @@ public struct RecipeData: Sendable {
     public var servings: Int
     public var isGenerated: Bool
     public var ingredients: [IngredientData]
+    public var imageData: Data?
 
     public init(
         name: String,
@@ -16,7 +17,8 @@ public struct RecipeData: Sendable {
         instructions: String,
         servings: Int = 4,
         isGenerated: Bool = false,
-        ingredients: [IngredientData] = []
+        ingredients: [IngredientData] = [],
+        imageData: Data? = nil
     ) {
         self.name = name
         self.cuisine = cuisine
@@ -25,6 +27,7 @@ public struct RecipeData: Sendable {
         self.servings = servings
         self.isGenerated = isGenerated
         self.ingredients = ingredients
+        self.imageData = imageData
     }
 }
 

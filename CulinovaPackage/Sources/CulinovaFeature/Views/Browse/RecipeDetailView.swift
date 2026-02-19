@@ -21,12 +21,21 @@ struct RecipeDetailView: View {
         .toolbarBackground(.hidden, for: .navigationBar)
     }
 
+    private var resolvedImage: UIImage? {
+        if let data = viewModel.imageData, let img = UIImage(data: data) {
+            return img
+        }
+        if let name = viewModel.imageName {
+            return UIImage(named: name)
+        }
+        return nil
+    }
+
     // MARK: - Hero Header
 
     private var heroHeader: some View {
         ZStack(alignment: .bottomLeading) {
-            if let imageName = viewModel.imageName,
-               let uiImage = UIImage(named: imageName) {
+            if let uiImage = resolvedImage {
                 Image(uiImage: uiImage)
                     .resizable()
                     .aspectRatio(contentMode: .fill)
@@ -218,7 +227,12 @@ struct RecipeDetailView: View {
 
             let steps = viewModel.instructions
                 .components(separatedBy: "\n")
-                .filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+                .map { $0.trimmingCharacters(in: .whitespaces) }
+                .filter { !$0.isEmpty }
+                .map { step in
+                    // Strip leading "1. ", "2) ", etc. since UI shows numbered circles
+                    step.replacing(/^\d+[\.\)]\s*/, with: "")
+                }
 
             ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
                 HStack(alignment: .top, spacing: 12) {

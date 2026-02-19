@@ -50,10 +50,17 @@ struct GenerableRecipe {
     @Guide(description: "Number of servings")
     var servings: Int
 
+    @Guide(description: "Use only 4 to 8 ingredients per recipe. Do not use all available ingredients.")
     var ingredients: [GenerableIngredient]
 
-    @Guide(description: "Step-by-step cooking instructions")
-    var instructions: String
+    @Guide(description: "Each element is one cooking step as a plain sentence, without step numbers")
+    var instructions: [String]
+}
+
+@Generable
+struct GenerableRecipeList {
+    @Guide(description: "Exactly 5 different recipe suggestions, each using a different subset of the available ingredients")
+    var recipes: [GenerableRecipe]
 }
 
 public final class LLMService: LLMServiceProtocol, @unchecked Sendable {
@@ -92,38 +99,46 @@ public final class LLMService: LLMServiceProtocol, @unchecked Sendable {
         }
     }
 
-    public func generateRecipe(from ingredients: [String], cuisine: String?, mealType: String?) async throws -> RecipeData {
-        var instructions = """
-            You are a creative chef. Generate a recipe using the available ingredients.
-            The recipe should be practical and delicious.
+    public func generateRecipes(from ingredients: [String], cuisine: String?, mealType: String?) async throws -> [RecipeData] {
+        var systemInstructions = """
+            You are a creative home chef. Generate 5 different recipe ideas.
+
+            IMPORTANT RULES:
+            - Each recipe should use only 4 to 8 ingredients from the available list.
+            - Do NOT try to use every ingredient. Pick a focused subset for each recipe.
+            - Each recipe should use a DIFFERENT combination of ingredients.
+            - Vary the cuisines and meal types across the 5 recipes.
+            - Assume the cook has basic pantry staples (salt, pepper, oil, butter, sugar, flour, vinegar) already.
+            - Keep recipes practical and achievable for a home cook.
             """
         if let cuisine {
-            instructions += "\nThe recipe should be \(cuisine) cuisine."
+            systemInstructions += "\nAll recipes should be \(cuisine) cuisine."
         }
         if let mealType {
-            instructions += "\nThe recipe should be suitable for \(mealType)."
+            systemInstructions += "\nAll recipes should be suitable for \(mealType)."
         }
 
-        let session = LanguageModelSession(instructions: instructions)
+        let session = LanguageModelSession(instructions: systemInstructions)
         self.recipeSession = session
 
         let ingredientList = ingredients.joined(separator: ", ")
-        let prompt = "Create a recipe using these available ingredients: \(ingredientList)"
+        let prompt = "Generate 5 different recipe ideas using a subset of these available ingredients: \(ingredientList)"
 
-        let response = try await session.respond(to: prompt, generating: GenerableRecipe.self)
-        let recipe = response.content
+        let response = try await session.respond(to: prompt, generating: GenerableRecipeList.self)
 
-        return RecipeData(
-            name: recipe.name,
-            cuisine: recipe.cuisine,
-            mealType: recipe.mealType,
-            instructions: recipe.instructions,
-            servings: recipe.servings,
-            isGenerated: true,
-            ingredients: recipe.ingredients.map { ing in
-                IngredientData(name: ing.name, quantity: ing.quantity, unit: ing.unit)
-            }
-        )
+        return response.content.recipes.map { recipe in
+            RecipeData(
+                name: recipe.name,
+                cuisine: recipe.cuisine,
+                mealType: recipe.mealType,
+                instructions: recipe.instructions.joined(separator: "\n"),
+                servings: recipe.servings,
+                isGenerated: true,
+                ingredients: recipe.ingredients.map { ing in
+                    IngredientData(name: ing.name, quantity: ing.quantity, unit: ing.unit)
+                }
+            )
+        }
     }
 }
 #else
@@ -139,7 +154,7 @@ public final class LLMService: LLMServiceProtocol, @unchecked Sendable {
         throw LLMError.unavailable
     }
 
-    public func generateRecipe(from ingredients: [String], cuisine: String?, mealType: String?) async throws -> RecipeData {
+    public func generateRecipes(from ingredients: [String], cuisine: String?, mealType: String?) async throws -> [RecipeData] {
         throw LLMError.unavailable
     }
 }

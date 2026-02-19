@@ -10,8 +10,19 @@ public struct ScoredRecipe {
 }
 
 public struct MatchingEngine {
+    /// Common pantry staples assumed to be available in every kitchen.
+    public static let defaultPantryItems: Set<String> = [
+        "salt", "pepper", "black pepper", "sugar", "water",
+        "cooking oil", "vegetable oil", "olive oil", "canola oil", "oil",
+        "butter", "flour", "all-purpose flour",
+        "garlic powder", "onion powder",
+        "baking soda", "baking powder",
+        "vinegar", "white vinegar",
+    ]
+
     public static func score(recipes: [Recipe], against inventory: [InventoryItem]) -> [ScoredRecipe] {
-        let inventoryNames = Set(inventory.map { $0.name.lowercased().trimmingCharacters(in: .whitespaces) })
+        let userNames = Set(inventory.map { $0.name.lowercased().trimmingCharacters(in: .whitespaces) })
+        let inventoryNames = userNames.union(defaultPantryItems)
 
         return recipes.map { recipe in
             let ingredients = recipe.ingredientArray
