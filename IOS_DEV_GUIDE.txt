@@ -1,0 +1,7 @@
+Here you go. I pulled together a CLI-first iOS workflow guide (meant to be handed straight to an agent) and saved it as a Markdown file.
+
+Key references used (Apple + tooling docs): Apple’s Xcode command-line tool reference, toolchain selection (`DEVELOPER_DIR` / `xcode-select`), archived technote on command-line builds, Simulator CLI notes, plus Fastlane formatter/build/upload docs. ([Apple Developer][1])
+
+[Download the guide (.md)](sandbox:/mnt/data/ios_cli_first_guide.md)
+
+[1]: https://developer.apple.com/documentation/xcode/xcode-command-line-tool-reference?utm_source=chatgpt.com "Xcode command-line tool reference | Apple Developer Documentation"
