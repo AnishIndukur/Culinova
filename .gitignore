@@ -1,0 +1,14 @@
+# Xcode
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+build/
+
+# Claude Code
+.claude/settings.local.json
+
+# OS
+.DS_Store
+
+# SPM
+.build/
