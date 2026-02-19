@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "hummus_with_pita_chips.jpg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

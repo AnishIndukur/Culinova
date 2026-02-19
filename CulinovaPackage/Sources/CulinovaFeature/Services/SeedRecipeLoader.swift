@@ -10,6 +10,7 @@ struct SeedRecipe: Codable {
     let servings: Int
     let instructions: String
     let ingredients: [SeedIngredient]
+    let imageName: String?
 }
 
 struct SeedIngredient: Codable {
@@ -21,11 +22,20 @@ struct SeedIngredient: Codable {
 // MARK: - Loader
 
 public enum SeedRecipeLoader {
-    private static let seededKey = "recipesSeeded"
+    private static let seededKey = "recipesSeeded_v2"
 
     @MainActor
     public static func seedIfNeeded(context: NSManagedObjectContext) {
         guard !UserDefaults.standard.bool(forKey: seededKey) else { return }
+
+        // Delete old seed recipes before re-seeding with images
+        let deleteRequest = NSFetchRequest<Recipe>(entityName: "Recipe")
+        deleteRequest.predicate = NSPredicate(format: "isGenerated == NO")
+        if let oldRecipes = try? context.fetch(deleteRequest) {
+            for recipe in oldRecipes {
+                context.delete(recipe)
+            }
+        }
 
         guard let url = Bundle.module.url(forResource: "SeedRecipes", withExtension: "json") else {
             assertionFailure("SeedRecipes.json not found in bundle")
@@ -48,7 +58,8 @@ public enum SeedRecipeLoader {
                 cuisine: seed.cuisine,
                 mealType: seed.mealType,
                 instructions: seed.instructions,
-                servings: Int16(seed.servings)
+                servings: Int16(seed.servings),
+                imageName: seed.imageName
             )
             for ing in seed.ingredients {
                 RecipeIngredient.create(

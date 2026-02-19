@@ -6,6 +6,7 @@ import CoreData
 public struct ScanView: View {
     @State private var viewModel: ScanViewModel
     @State private var selectedPhotoItem: PhotosPickerItem?
+    @State private var showCamera = false
     @State private var llmAvailable = true
     private let context: NSManagedObjectContext
 
@@ -61,33 +62,54 @@ public struct ScanView: View {
                 Text("Scan a Grocery Receipt")
                     .font(.title2.bold())
 
-                Text("Select a photo of your grocery receipt and we'll extract the items automatically.")
+                Text("Take a photo or choose one from your library and we'll extract the items automatically.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 32)
 
-                PhotosPicker(selection: $selectedPhotoItem, matching: .images) {
-                    Label("Choose Photo", systemImage: "photo.on.rectangle")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(.tint, in: .rect(cornerRadius: 12))
-                        .foregroundStyle(.white)
-                }
-                .padding(.horizontal, 32)
-                .onChange(of: selectedPhotoItem) { _, newItem in
-                    guard let newItem else { return }
-                    Task {
-                        if let data = try? await newItem.loadTransferable(type: Data.self),
-                           let image = UIImage(data: data) {
-                            await viewModel.processImage(image)
+                VStack(spacing: 12) {
+                    Button {
+                        showCamera = true
+                    } label: {
+                        Label("Take Photo", systemImage: "camera")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(.tint, in: .rect(cornerRadius: 12))
+                            .foregroundStyle(.white)
+                    }
+
+                    PhotosPicker(selection: $selectedPhotoItem, matching: .images) {
+                        Label("Choose from Library", systemImage: "photo.on.rectangle")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(.fill.tertiary, in: .rect(cornerRadius: 12))
+                            .foregroundStyle(.primary)
+                    }
+                    .onChange(of: selectedPhotoItem) { _, newItem in
+                        guard let newItem else { return }
+                        Task {
+                            if let data = try? await newItem.loadTransferable(type: Data.self),
+                               let image = UIImage(data: data) {
+                                await viewModel.processImage(image)
+                            }
                         }
                     }
                 }
+                .padding(.horizontal, 32)
 
                 Spacer()
             }
+        }
+        .fullScreenCover(isPresented: $showCamera) {
+            CameraPicker { image in
+                Task {
+                    await viewModel.processImage(image)
+                }
+            }
+            .ignoresSafeArea()
         }
     }
 

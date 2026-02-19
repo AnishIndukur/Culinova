@@ -176,7 +176,12 @@ public final class PersistenceController: Sendable {
         recipeToIngredients.inverseRelationship = ingredientToRecipe
         ingredientToRecipe.inverseRelationship = recipeToIngredients
 
-        recipe.properties = [rId, rName, rCuisine, rMealType, rInstructions, rServings, rIsGenerated, rDateCreated, recipeToIngredients]
+        let rImageName = NSAttributeDescription()
+        rImageName.name = "imageName"
+        rImageName.attributeType = .stringAttributeType
+        rImageName.isOptional = true
+
+        recipe.properties = [rId, rName, rCuisine, rMealType, rInstructions, rServings, rIsGenerated, rDateCreated, rImageName, recipeToIngredients]
         recipeIngredient.properties = [riId, riName, riQuantity, riUnit, ingredientToRecipe]
 
         model.entities = [inventoryItem, recipe, recipeIngredient]

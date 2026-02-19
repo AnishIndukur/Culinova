@@ -9,7 +9,8 @@ extension Recipe {
         mealType: String,
         instructions: String,
         servings: Int16 = 4,
-        isGenerated: Bool = false
+        isGenerated: Bool = false,
+        imageName: String? = nil
     ) -> Recipe {
         let recipe = Recipe(context: context)
         recipe.id = UUID()
@@ -19,6 +20,7 @@ extension Recipe {
         recipe.instructions = instructions
         recipe.servings = servings
         recipe.isGenerated = isGenerated
+        recipe.imageName = imageName
         recipe.dateCreated = Date()
         return recipe
     }

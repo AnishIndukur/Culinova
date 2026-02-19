@@ -89,19 +89,27 @@ public struct BrowseView: View {
     }
 
     private func recipeCard(_ scored: ScoredRecipe) -> some View {
-        HStack {
+        HStack(spacing: 12) {
+            if let imageName = scored.recipe.imageName,
+               let uiImage = UIImage(named: imageName) {
+                Image(uiImage: uiImage)
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .frame(width: 64, height: 64)
+                    .clipShape(.rect(cornerRadius: 10))
+            }
+
             VStack(alignment: .leading, spacing: 4) {
+                Text(scored.recipe.cuisine.uppercased())
+                    .font(.caption2.bold())
+                    .tracking(1)
+                    .foregroundStyle(Color(red: 0.26, green: 0.36, blue: 0.15))
+
                 Text(scored.recipe.name)
                     .font(.headline)
                     .lineLimit(1)
 
                 HStack(spacing: 8) {
-                    Text(scored.recipe.cuisine)
-                        .font(.caption)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(.blue.opacity(0.1), in: .capsule)
-
                     Text(scored.recipe.mealType)
                         .font(.caption)
                         .foregroundStyle(.secondary)

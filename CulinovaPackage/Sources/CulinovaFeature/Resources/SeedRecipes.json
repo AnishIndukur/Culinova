@@ -6,12 +6,33 @@
     "servings": 4,
     "instructions": "1. Cook spaghetti in salted boiling water until al dente.\n2. While pasta cooks, dice pancetta and cook in a large skillet until crispy.\n3. Whisk eggs, grated Parmesan, and black pepper in a bowl.\n4. Drain pasta, reserving 1 cup of pasta water.\n5. Toss hot pasta with pancetta, then remove from heat.\n6. Pour egg mixture over pasta, tossing quickly to create a creamy sauce.\n7. Add pasta water as needed for consistency. Serve immediately.",
     "ingredients": [
-      {"name": "spaghetti", "quantity": 400, "unit": "g"},
-      {"name": "pancetta", "quantity": 200, "unit": "g"},
-      {"name": "eggs", "quantity": 4, "unit": "count"},
-      {"name": "parmesan cheese", "quantity": 100, "unit": "g"},
-      {"name": "black pepper", "quantity": 1, "unit": "tsp"}
-    ]
+      {
+        "name": "spaghetti",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "pancetta",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "eggs",
+        "quantity": 4,
+        "unit": "count"
+      },
+      {
+        "name": "parmesan cheese",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "imageName": "recipe_classic_spaghetti_carbonara"
   },
   {
     "name": "Chicken Stir-Fry",
@@ -20,16 +41,53 @@
     "servings": 4,
     "instructions": "1. Slice chicken breast into thin strips.\n2. Mix soy sauce, cornstarch, and sesame oil for the sauce.\n3. Heat vegetable oil in a wok over high heat.\n4. Stir-fry chicken until golden, about 3-4 minutes. Remove.\n5. Add bell peppers, broccoli, and carrots. Stir-fry 2 minutes.\n6. Return chicken, pour sauce over, and toss until thickened.\n7. Serve over steamed rice.",
     "ingredients": [
-      {"name": "chicken breast", "quantity": 500, "unit": "g"},
-      {"name": "soy sauce", "quantity": 3, "unit": "tbsp"},
-      {"name": "bell pepper", "quantity": 2, "unit": "count"},
-      {"name": "broccoli", "quantity": 200, "unit": "g"},
-      {"name": "carrots", "quantity": 2, "unit": "count"},
-      {"name": "rice", "quantity": 300, "unit": "g"},
-      {"name": "vegetable oil", "quantity": 2, "unit": "tbsp"},
-      {"name": "sesame oil", "quantity": 1, "unit": "tbsp"},
-      {"name": "cornstarch", "quantity": 1, "unit": "tbsp"}
-    ]
+      {
+        "name": "chicken breast",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "soy sauce",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "bell pepper",
+        "quantity": 2,
+        "unit": "count"
+      },
+      {
+        "name": "broccoli",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "carrots",
+        "quantity": 2,
+        "unit": "count"
+      },
+      {
+        "name": "rice",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "sesame oil",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "cornstarch",
+        "quantity": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "imageName": "recipe_chicken_stir_fry"
   },
   {
     "name": "Tacos al Pastor",
@@ -38,32 +96,98 @@
     "servings": 4,
     "instructions": "1. Blend achiote paste, pineapple juice, garlic, and vinegar into a marinade.\n2. Marinate sliced pork for at least 2 hours.\n3. Grill or pan-fry pork until charred and cooked through.\n4. Warm corn tortillas on a dry skillet.\n5. Dice fresh pineapple and white onion.\n6. Chop cilantro and cut limes into wedges.\n7. Assemble tacos with pork, pineapple, onion, cilantro, and lime.",
     "ingredients": [
-      {"name": "pork shoulder", "quantity": 500, "unit": "g"},
-      {"name": "corn tortillas", "quantity": 12, "unit": "count"},
-      {"name": "pineapple", "quantity": 1, "unit": "count"},
-      {"name": "white onion", "quantity": 1, "unit": "count"},
-      {"name": "cilantro", "quantity": 1, "unit": "bunch"},
-      {"name": "lime", "quantity": 2, "unit": "count"},
-      {"name": "garlic", "quantity": 3, "unit": "count"}
-    ]
+      {
+        "name": "pork shoulder",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "corn tortillas",
+        "quantity": 12,
+        "unit": "count"
+      },
+      {
+        "name": "pineapple",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "white onion",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "cilantro",
+        "quantity": 1,
+        "unit": "bunch"
+      },
+      {
+        "name": "lime",
+        "quantity": 2,
+        "unit": "count"
+      },
+      {
+        "name": "garlic",
+        "quantity": 3,
+        "unit": "count"
+      }
+    ],
+    "imageName": "recipe_tacos_al_pastor"
   },
   {
     "name": "Butter Chicken",
     "cuisine": "Indian",
     "mealType": "Dinner",
     "servings": 4,
-    "instructions": "1. Marinate chicken pieces in yogurt, garam masala, turmeric, and chili powder for 1 hour.\n2. Grill or pan-sear chicken until lightly charred.\n3. In a large pot, melt butter and saut\u00e9 onion, garlic, and ginger.\n4. Add crushed tomatoes and simmer 15 minutes.\n5. Stir in cream and garam masala.\n6. Add chicken and simmer 10 minutes.\n7. Serve with basmati rice or naan.",
+    "instructions": "1. Marinate chicken pieces in yogurt, garam masala, turmeric, and chili powder for 1 hour.\n2. Grill or pan-sear chicken until lightly charred.\n3. In a large pot, melt butter and sauté onion, garlic, and ginger.\n4. Add crushed tomatoes and simmer 15 minutes.\n5. Stir in cream and garam masala.\n6. Add chicken and simmer 10 minutes.\n7. Serve with basmati rice or naan.",
     "ingredients": [
-      {"name": "chicken breast", "quantity": 600, "unit": "g"},
-      {"name": "yogurt", "quantity": 200, "unit": "ml"},
-      {"name": "butter", "quantity": 50, "unit": "g"},
-      {"name": "crushed tomatoes", "quantity": 400, "unit": "g"},
-      {"name": "cream", "quantity": 200, "unit": "ml"},
-      {"name": "onion", "quantity": 1, "unit": "count"},
-      {"name": "garlic", "quantity": 4, "unit": "count"},
-      {"name": "garam masala", "quantity": 2, "unit": "tsp"},
-      {"name": "rice", "quantity": 300, "unit": "g"}
-    ]
+      {
+        "name": "chicken breast",
+        "quantity": 600,
+        "unit": "g"
+      },
+      {
+        "name": "yogurt",
+        "quantity": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "butter",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "crushed tomatoes",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "cream",
+        "quantity": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "garlic",
+        "quantity": 4,
+        "unit": "count"
+      },
+      {
+        "name": "garam masala",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "rice",
+        "quantity": 300,
+        "unit": "g"
+      }
+    ],
+    "imageName": "recipe_butter_chicken"
   },
   {
     "name": "Classic Cheeseburger",
@@ -72,14 +196,43 @@
     "servings": 4,
     "instructions": "1. Divide ground beef into 4 equal patties. Season with salt and pepper.\n2. Grill or pan-fry patties over medium-high heat, 4 minutes per side.\n3. Add cheddar cheese slices in the last minute of cooking.\n4. Toast hamburger buns on the grill.\n5. Assemble with lettuce, tomato, onion, pickles, and condiments.",
     "ingredients": [
-      {"name": "ground beef", "quantity": 500, "unit": "g"},
-      {"name": "cheddar cheese", "quantity": 4, "unit": "count"},
-      {"name": "hamburger buns", "quantity": 4, "unit": "count"},
-      {"name": "lettuce", "quantity": 4, "unit": "count"},
-      {"name": "tomato", "quantity": 1, "unit": "count"},
-      {"name": "onion", "quantity": 1, "unit": "count"},
-      {"name": "pickles", "quantity": 8, "unit": "count"}
-    ]
+      {
+        "name": "ground beef",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "cheddar cheese",
+        "quantity": 4,
+        "unit": "count"
+      },
+      {
+        "name": "hamburger buns",
+        "quantity": 4,
+        "unit": "count"
+      },
+      {
+        "name": "lettuce",
+        "quantity": 4,
+        "unit": "count"
+      },
+      {
+        "name": "tomato",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "pickles",
+        "quantity": 8,
+        "unit": "count"
+      }
+    ],
+    "imageName": "recipe_classic_cheeseburger"
   },
   {
     "name": "Miso Ramen",
@@ -88,14 +241,43 @@
     "servings": 2,
     "instructions": "1. Bring chicken broth to a boil.\n2. Stir in miso paste until dissolved.\n3. Cook ramen noodles according to package directions.\n4. Soft-boil eggs for 6.5 minutes, then ice bath and peel.\n5. Slice green onions, corn, and prepare nori sheets.\n6. Divide noodles into bowls, ladle broth over.\n7. Top with halved eggs, corn, green onions, and nori.",
     "ingredients": [
-      {"name": "ramen noodles", "quantity": 200, "unit": "g"},
-      {"name": "chicken broth", "quantity": 800, "unit": "ml"},
-      {"name": "miso paste", "quantity": 3, "unit": "tbsp"},
-      {"name": "eggs", "quantity": 2, "unit": "count"},
-      {"name": "green onions", "quantity": 3, "unit": "count"},
-      {"name": "corn", "quantity": 100, "unit": "g"},
-      {"name": "nori", "quantity": 2, "unit": "count"}
-    ]
+      {
+        "name": "ramen noodles",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "chicken broth",
+        "quantity": 800,
+        "unit": "ml"
+      },
+      {
+        "name": "miso paste",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "eggs",
+        "quantity": 2,
+        "unit": "count"
+      },
+      {
+        "name": "green onions",
+        "quantity": 3,
+        "unit": "count"
+      },
+      {
+        "name": "corn",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "nori",
+        "quantity": 2,
+        "unit": "count"
+      }
+    ],
+    "imageName": "recipe_miso_ramen"
   },
   {
     "name": "Fluffy Pancakes",
@@ -104,14 +286,43 @@
     "servings": 4,
     "instructions": "1. Whisk flour, sugar, baking powder, and salt in a bowl.\n2. In another bowl, mix milk, eggs, melted butter, and vanilla.\n3. Pour wet ingredients into dry and stir until just combined.\n4. Heat a buttered griddle over medium heat.\n5. Pour 1/4 cup batter per pancake.\n6. Cook until bubbles form, flip, cook 1-2 minutes more.\n7. Serve with maple syrup and fresh berries.",
     "ingredients": [
-      {"name": "flour", "quantity": 2, "unit": "cup"},
-      {"name": "sugar", "quantity": 2, "unit": "tbsp"},
-      {"name": "baking powder", "quantity": 2, "unit": "tsp"},
-      {"name": "milk", "quantity": 1.5, "unit": "cup"},
-      {"name": "eggs", "quantity": 2, "unit": "count"},
-      {"name": "butter", "quantity": 3, "unit": "tbsp"},
-      {"name": "maple syrup", "quantity": 0.5, "unit": "cup"}
-    ]
+      {
+        "name": "flour",
+        "quantity": 2,
+        "unit": "cup"
+      },
+      {
+        "name": "sugar",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "baking powder",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "name": "milk",
+        "quantity": 1.5,
+        "unit": "cup"
+      },
+      {
+        "name": "eggs",
+        "quantity": 2,
+        "unit": "count"
+      },
+      {
+        "name": "butter",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "maple syrup",
+        "quantity": 0.5,
+        "unit": "cup"
+      }
+    ],
+    "imageName": "recipe_fluffy_pancakes"
   },
   {
     "name": "Greek Salad",
@@ -120,13 +331,38 @@
     "servings": 4,
     "instructions": "1. Dice cucumber, tomatoes, and red onion into bite-sized pieces.\n2. Halve the Kalamata olives.\n3. Cut feta cheese into cubes.\n4. Combine vegetables in a large bowl.\n5. Drizzle with olive oil and red wine vinegar.\n6. Season with oregano, salt, and pepper.\n7. Toss gently and serve.",
     "ingredients": [
-      {"name": "cucumber", "quantity": 1, "unit": "count"},
-      {"name": "tomato", "quantity": 3, "unit": "count"},
-      {"name": "red onion", "quantity": 0.5, "unit": "count"},
-      {"name": "feta cheese", "quantity": 200, "unit": "g"},
-      {"name": "olives", "quantity": 100, "unit": "g"},
-      {"name": "olive oil", "quantity": 3, "unit": "tbsp"}
-    ]
+      {
+        "name": "cucumber",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "tomato",
+        "quantity": 3,
+        "unit": "count"
+      },
+      {
+        "name": "red onion",
+        "quantity": 0.5,
+        "unit": "count"
+      },
+      {
+        "name": "feta cheese",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "olives",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      }
+    ],
+    "imageName": "recipe_greek_salad"
   },
   {
     "name": "Fried Rice",
@@ -135,32 +371,98 @@
     "servings": 4,
     "instructions": "1. Cook rice and let it cool (day-old rice works best).\n2. Beat eggs and scramble in a hot wok. Set aside.\n3. Heat oil in the wok, add diced carrots and peas.\n4. Add cold rice and stir-fry on high heat for 3-4 minutes.\n5. Push rice to the side, add soy sauce to the open area.\n6. Mix everything together with scrambled eggs.\n7. Top with sliced green onions and sesame oil.",
     "ingredients": [
-      {"name": "rice", "quantity": 400, "unit": "g"},
-      {"name": "eggs", "quantity": 3, "unit": "count"},
-      {"name": "carrots", "quantity": 2, "unit": "count"},
-      {"name": "peas", "quantity": 100, "unit": "g"},
-      {"name": "soy sauce", "quantity": 3, "unit": "tbsp"},
-      {"name": "green onions", "quantity": 3, "unit": "count"},
-      {"name": "sesame oil", "quantity": 1, "unit": "tbsp"},
-      {"name": "vegetable oil", "quantity": 2, "unit": "tbsp"}
-    ]
+      {
+        "name": "rice",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "eggs",
+        "quantity": 3,
+        "unit": "count"
+      },
+      {
+        "name": "carrots",
+        "quantity": 2,
+        "unit": "count"
+      },
+      {
+        "name": "peas",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "soy sauce",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "green onions",
+        "quantity": 3,
+        "unit": "count"
+      },
+      {
+        "name": "sesame oil",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "imageName": "recipe_fried_rice"
   },
   {
     "name": "Chicken Tikka Masala",
     "cuisine": "Indian",
     "mealType": "Dinner",
     "servings": 4,
-    "instructions": "1. Marinate chicken in yogurt, cumin, paprika, and turmeric for 1 hour.\n2. Thread chicken onto skewers and grill until charred.\n3. Saut\u00e9 onion, garlic, and ginger in oil.\n4. Add crushed tomatoes, paprika, and cumin. Simmer 15 minutes.\n5. Stir in cream and add grilled chicken.\n6. Simmer 10 minutes until sauce thickens.\n7. Garnish with cilantro and serve with naan or rice.",
+    "instructions": "1. Marinate chicken in yogurt, cumin, paprika, and turmeric for 1 hour.\n2. Thread chicken onto skewers and grill until charred.\n3. Sauté onion, garlic, and ginger in oil.\n4. Add crushed tomatoes, paprika, and cumin. Simmer 15 minutes.\n5. Stir in cream and add grilled chicken.\n6. Simmer 10 minutes until sauce thickens.\n7. Garnish with cilantro and serve with naan or rice.",
     "ingredients": [
-      {"name": "chicken breast", "quantity": 600, "unit": "g"},
-      {"name": "yogurt", "quantity": 150, "unit": "ml"},
-      {"name": "crushed tomatoes", "quantity": 400, "unit": "g"},
-      {"name": "cream", "quantity": 150, "unit": "ml"},
-      {"name": "onion", "quantity": 1, "unit": "count"},
-      {"name": "garlic", "quantity": 3, "unit": "count"},
-      {"name": "cilantro", "quantity": 1, "unit": "bunch"},
-      {"name": "rice", "quantity": 300, "unit": "g"}
-    ]
+      {
+        "name": "chicken breast",
+        "quantity": 600,
+        "unit": "g"
+      },
+      {
+        "name": "yogurt",
+        "quantity": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "crushed tomatoes",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "cream",
+        "quantity": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "garlic",
+        "quantity": 3,
+        "unit": "count"
+      },
+      {
+        "name": "cilantro",
+        "quantity": 1,
+        "unit": "bunch"
+      },
+      {
+        "name": "rice",
+        "quantity": 300,
+        "unit": "g"
+      }
+    ],
+    "imageName": "recipe_chicken_tikka_masala"
   },
   {
     "name": "BLT Sandwich",
@@ -169,12 +471,33 @@
     "servings": 2,
     "instructions": "1. Cook bacon in a skillet until crispy.\n2. Toast bread slices until golden.\n3. Spread mayonnaise on each toast slice.\n4. Layer lettuce, tomato slices, and bacon.\n5. Season with salt and pepper.\n6. Close sandwich, cut diagonally, and serve.",
     "ingredients": [
-      {"name": "bacon", "quantity": 8, "unit": "count"},
-      {"name": "bread", "quantity": 4, "unit": "count"},
-      {"name": "lettuce", "quantity": 4, "unit": "count"},
-      {"name": "tomato", "quantity": 1, "unit": "count"},
-      {"name": "mayonnaise", "quantity": 2, "unit": "tbsp"}
-    ]
+      {
+        "name": "bacon",
+        "quantity": 8,
+        "unit": "count"
+      },
+      {
+        "name": "bread",
+        "quantity": 4,
+        "unit": "count"
+      },
+      {
+        "name": "lettuce",
+        "quantity": 4,
+        "unit": "count"
+      },
+      {
+        "name": "tomato",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "mayonnaise",
+        "quantity": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "imageName": "recipe_blt_sandwich"
   },
   {
     "name": "Teriyaki Salmon",
@@ -183,12 +506,33 @@
     "servings": 2,
     "instructions": "1. Mix soy sauce, mirin, sake, and sugar for teriyaki glaze.\n2. Simmer glaze until slightly thickened.\n3. Season salmon fillets with salt and pepper.\n4. Pan-sear salmon skin-side down for 4 minutes.\n5. Flip and cook 3 more minutes.\n6. Brush with teriyaki glaze.\n7. Serve over steamed rice with steamed broccoli.",
     "ingredients": [
-      {"name": "salmon", "quantity": 2, "unit": "count"},
-      {"name": "soy sauce", "quantity": 3, "unit": "tbsp"},
-      {"name": "sugar", "quantity": 2, "unit": "tbsp"},
-      {"name": "rice", "quantity": 200, "unit": "g"},
-      {"name": "broccoli", "quantity": 200, "unit": "g"}
-    ]
+      {
+        "name": "salmon",
+        "quantity": 2,
+        "unit": "count"
+      },
+      {
+        "name": "soy sauce",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "sugar",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "rice",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "broccoli",
+        "quantity": 200,
+        "unit": "g"
+      }
+    ],
+    "imageName": "recipe_teriyaki_salmon"
   },
   {
     "name": "Avocado Toast",
@@ -197,45 +541,128 @@
     "servings": 2,
     "instructions": "1. Toast bread slices until crispy.\n2. Halve avocados and remove pit.\n3. Mash avocado with a fork, adding lime juice and salt.\n4. Spread mashed avocado on toast.\n5. Top with sliced cherry tomatoes and red pepper flakes.\n6. Drizzle with olive oil.\n7. Optional: add a poached egg on top.",
     "ingredients": [
-      {"name": "bread", "quantity": 2, "unit": "count"},
-      {"name": "avocado", "quantity": 2, "unit": "count"},
-      {"name": "lime", "quantity": 1, "unit": "count"},
-      {"name": "cherry tomatoes", "quantity": 100, "unit": "g"},
-      {"name": "olive oil", "quantity": 1, "unit": "tbsp"},
-      {"name": "eggs", "quantity": 2, "unit": "count"}
-    ]
+      {
+        "name": "bread",
+        "quantity": 2,
+        "unit": "count"
+      },
+      {
+        "name": "avocado",
+        "quantity": 2,
+        "unit": "count"
+      },
+      {
+        "name": "lime",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "cherry tomatoes",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "eggs",
+        "quantity": 2,
+        "unit": "count"
+      }
+    ],
+    "imageName": "recipe_avocado_toast"
   },
   {
     "name": "Quesadillas",
     "cuisine": "Mexican",
     "mealType": "Lunch",
     "servings": 4,
-    "instructions": "1. Shred cooked chicken.\n2. Grate cheddar and Monterey Jack cheese.\n3. Place a tortilla in a dry skillet over medium heat.\n4. Sprinkle cheese on half, add chicken, jalape\u00f1os, and more cheese.\n5. Fold tortilla in half and cook 2-3 minutes per side.\n6. Cut into wedges.\n7. Serve with salsa, sour cream, and guacamole.",
+    "instructions": "1. Shred cooked chicken.\n2. Grate cheddar and Monterey Jack cheese.\n3. Place a tortilla in a dry skillet over medium heat.\n4. Sprinkle cheese on half, add chicken, jalapeños, and more cheese.\n5. Fold tortilla in half and cook 2-3 minutes per side.\n6. Cut into wedges.\n7. Serve with salsa, sour cream, and guacamole.",
     "ingredients": [
-      {"name": "flour tortillas", "quantity": 4, "unit": "count"},
-      {"name": "chicken breast", "quantity": 300, "unit": "g"},
-      {"name": "cheddar cheese", "quantity": 150, "unit": "g"},
-      {"name": "jalapeño", "quantity": 2, "unit": "count"},
-      {"name": "salsa", "quantity": 100, "unit": "ml"},
-      {"name": "sour cream", "quantity": 100, "unit": "ml"}
-    ]
+      {
+        "name": "flour tortillas",
+        "quantity": 4,
+        "unit": "count"
+      },
+      {
+        "name": "chicken breast",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "cheddar cheese",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "jalapeño",
+        "quantity": 2,
+        "unit": "count"
+      },
+      {
+        "name": "salsa",
+        "quantity": 100,
+        "unit": "ml"
+      },
+      {
+        "name": "sour cream",
+        "quantity": 100,
+        "unit": "ml"
+      }
+    ],
+    "imageName": "recipe_quesadillas"
   },
   {
     "name": "Mushroom Risotto",
     "cuisine": "Italian",
     "mealType": "Dinner",
     "servings": 4,
-    "instructions": "1. Saut\u00e9 sliced mushrooms in butter until golden. Set aside.\n2. Warm chicken broth in a saucepan.\n3. Saut\u00e9 diced onion in olive oil until soft.\n4. Add arborio rice and toast for 1 minute.\n5. Add white wine and stir until absorbed.\n6. Add broth one ladle at a time, stirring continuously.\n7. Stir in mushrooms, Parmesan, and butter. Serve immediately.",
+    "instructions": "1. Sauté sliced mushrooms in butter until golden. Set aside.\n2. Warm chicken broth in a saucepan.\n3. Sauté diced onion in olive oil until soft.\n4. Add arborio rice and toast for 1 minute.\n5. Add white wine and stir until absorbed.\n6. Add broth one ladle at a time, stirring continuously.\n7. Stir in mushrooms, Parmesan, and butter. Serve immediately.",
     "ingredients": [
-      {"name": "arborio rice", "quantity": 300, "unit": "g"},
-      {"name": "mushrooms", "quantity": 300, "unit": "g"},
-      {"name": "chicken broth", "quantity": 1000, "unit": "ml"},
-      {"name": "onion", "quantity": 1, "unit": "count"},
-      {"name": "parmesan cheese", "quantity": 80, "unit": "g"},
-      {"name": "butter", "quantity": 50, "unit": "g"},
-      {"name": "white wine", "quantity": 100, "unit": "ml"},
-      {"name": "olive oil", "quantity": 2, "unit": "tbsp"}
-    ]
+      {
+        "name": "arborio rice",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "mushrooms",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "chicken broth",
+        "quantity": 1000,
+        "unit": "ml"
+      },
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "parmesan cheese",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "butter",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "white wine",
+        "quantity": 100,
+        "unit": "ml"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "imageName": "recipe_mushroom_risotto"
   },
   {
     "name": "Egg Fried Noodles",
@@ -244,15 +671,48 @@
     "servings": 2,
     "instructions": "1. Cook egg noodles according to package, drain.\n2. Beat eggs and scramble in a hot wok. Set aside.\n3. Add oil and stir-fry garlic for 30 seconds.\n4. Add shredded cabbage and sliced bell pepper.\n5. Add noodles and toss with soy sauce and oyster sauce.\n6. Return eggs and toss everything together.\n7. Serve with a drizzle of sesame oil.",
     "ingredients": [
-      {"name": "egg noodles", "quantity": 200, "unit": "g"},
-      {"name": "eggs", "quantity": 3, "unit": "count"},
-      {"name": "cabbage", "quantity": 200, "unit": "g"},
-      {"name": "bell pepper", "quantity": 1, "unit": "count"},
-      {"name": "soy sauce", "quantity": 2, "unit": "tbsp"},
-      {"name": "garlic", "quantity": 2, "unit": "count"},
-      {"name": "sesame oil", "quantity": 1, "unit": "tbsp"},
-      {"name": "vegetable oil", "quantity": 2, "unit": "tbsp"}
-    ]
+      {
+        "name": "egg noodles",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "eggs",
+        "quantity": 3,
+        "unit": "count"
+      },
+      {
+        "name": "cabbage",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "bell pepper",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "soy sauce",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "garlic",
+        "quantity": 2,
+        "unit": "count"
+      },
+      {
+        "name": "sesame oil",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "name": "vegetable oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      }
+    ],
+    "imageName": "recipe_egg_fried_noodles"
   },
   {
     "name": "Breakfast Burrito",
@@ -261,27 +721,73 @@
     "servings": 4,
     "instructions": "1. Scramble eggs with salt and pepper.\n2. Cook diced bacon until crispy.\n3. Warm black beans in a small pot.\n4. Grate cheddar cheese.\n5. Warm flour tortillas in a dry skillet.\n6. Layer eggs, bacon, beans, cheese, and salsa in each tortilla.\n7. Roll up tightly and serve.",
     "ingredients": [
-      {"name": "eggs", "quantity": 6, "unit": "count"},
-      {"name": "bacon", "quantity": 6, "unit": "count"},
-      {"name": "flour tortillas", "quantity": 4, "unit": "count"},
-      {"name": "cheddar cheese", "quantity": 100, "unit": "g"},
-      {"name": "black beans", "quantity": 200, "unit": "g"},
-      {"name": "salsa", "quantity": 100, "unit": "ml"}
-    ]
+      {
+        "name": "eggs",
+        "quantity": 6,
+        "unit": "count"
+      },
+      {
+        "name": "bacon",
+        "quantity": 6,
+        "unit": "count"
+      },
+      {
+        "name": "flour tortillas",
+        "quantity": 4,
+        "unit": "count"
+      },
+      {
+        "name": "cheddar cheese",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "black beans",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "salsa",
+        "quantity": 100,
+        "unit": "ml"
+      }
+    ],
+    "imageName": "recipe_breakfast_burrito"
   },
   {
     "name": "Margherita Pizza",
     "cuisine": "Italian",
     "mealType": "Dinner",
     "servings": 4,
-    "instructions": "1. Preheat oven to 475\u00b0F (245\u00b0C) with a pizza stone if available.\n2. Stretch pizza dough into a 12-inch circle.\n3. Spread crushed tomatoes evenly over dough.\n4. Tear fresh mozzarella and distribute on top.\n5. Drizzle with olive oil, season with salt.\n6. Bake for 10-12 minutes until crust is golden.\n7. Top with fresh basil leaves and serve.",
+    "instructions": "1. Preheat oven to 475°F (245°C) with a pizza stone if available.\n2. Stretch pizza dough into a 12-inch circle.\n3. Spread crushed tomatoes evenly over dough.\n4. Tear fresh mozzarella and distribute on top.\n5. Drizzle with olive oil, season with salt.\n6. Bake for 10-12 minutes until crust is golden.\n7. Top with fresh basil leaves and serve.",
     "ingredients": [
-      {"name": "pizza dough", "quantity": 1, "unit": "count"},
-      {"name": "crushed tomatoes", "quantity": 200, "unit": "g"},
-      {"name": "mozzarella", "quantity": 200, "unit": "g"},
-      {"name": "olive oil", "quantity": 2, "unit": "tbsp"},
-      {"name": "basil", "quantity": 10, "unit": "count"}
-    ]
+      {
+        "name": "pizza dough",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "crushed tomatoes",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "mozzarella",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "name": "basil",
+        "quantity": 10,
+        "unit": "count"
+      }
+    ],
+    "imageName": "recipe_margherita_pizza"
   },
   {
     "name": "Chicken Caesar Salad",
@@ -290,30 +796,88 @@
     "servings": 2,
     "instructions": "1. Season chicken breast with salt, pepper, and olive oil.\n2. Grill chicken until cooked through, about 6 minutes per side.\n3. Let rest 5 minutes, then slice.\n4. Tear romaine lettuce into bite-sized pieces.\n5. Toss lettuce with Caesar dressing and croutons.\n6. Top with sliced chicken and shaved Parmesan.\n7. Squeeze lemon juice over top.",
     "ingredients": [
-      {"name": "chicken breast", "quantity": 300, "unit": "g"},
-      {"name": "romaine lettuce", "quantity": 1, "unit": "count"},
-      {"name": "parmesan cheese", "quantity": 50, "unit": "g"},
-      {"name": "croutons", "quantity": 100, "unit": "g"},
-      {"name": "lemon", "quantity": 1, "unit": "count"},
-      {"name": "olive oil", "quantity": 1, "unit": "tbsp"}
-    ]
+      {
+        "name": "chicken breast",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "romaine lettuce",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "parmesan cheese",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "croutons",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "lemon",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "imageName": "recipe_chicken_caesar_salad"
   },
   {
     "name": "Vegetable Curry",
     "cuisine": "Indian",
     "mealType": "Dinner",
     "servings": 4,
-    "instructions": "1. Dice potatoes, cauliflower, and bell peppers.\n2. Saut\u00e9 onion, garlic, and ginger in oil.\n3. Add curry powder, turmeric, and cumin. Toast 1 minute.\n4. Add coconut milk and diced tomatoes.\n5. Add vegetables and simmer 20 minutes until tender.\n6. Stir in spinach until wilted.\n7. Serve over basmati rice with naan.",
+    "instructions": "1. Dice potatoes, cauliflower, and bell peppers.\n2. Sauté onion, garlic, and ginger in oil.\n3. Add curry powder, turmeric, and cumin. Toast 1 minute.\n4. Add coconut milk and diced tomatoes.\n5. Add vegetables and simmer 20 minutes until tender.\n6. Stir in spinach until wilted.\n7. Serve over basmati rice with naan.",
     "ingredients": [
-      {"name": "potatoes", "quantity": 2, "unit": "count"},
-      {"name": "cauliflower", "quantity": 1, "unit": "count"},
-      {"name": "bell pepper", "quantity": 2, "unit": "count"},
-      {"name": "coconut milk", "quantity": 400, "unit": "ml"},
-      {"name": "onion", "quantity": 1, "unit": "count"},
-      {"name": "garlic", "quantity": 3, "unit": "count"},
-      {"name": "spinach", "quantity": 100, "unit": "g"},
-      {"name": "rice", "quantity": 300, "unit": "g"}
-    ]
+      {
+        "name": "potatoes",
+        "quantity": 2,
+        "unit": "count"
+      },
+      {
+        "name": "cauliflower",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "bell pepper",
+        "quantity": 2,
+        "unit": "count"
+      },
+      {
+        "name": "coconut milk",
+        "quantity": 400,
+        "unit": "ml"
+      },
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "garlic",
+        "quantity": 3,
+        "unit": "count"
+      },
+      {
+        "name": "spinach",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "rice",
+        "quantity": 300,
+        "unit": "g"
+      }
+    ],
+    "imageName": "recipe_vegetable_curry"
   },
   {
     "name": "Hummus with Pita Chips",
@@ -322,12 +886,37 @@
     "servings": 4,
     "instructions": "1. Drain and rinse chickpeas.\n2. Add chickpeas, tahini, lemon juice, garlic, and olive oil to a food processor.\n3. Blend until smooth, adding water as needed for consistency.\n4. Season with salt and cumin.\n5. Cut pita bread into triangles and brush with olive oil.\n6. Bake pita chips at 375°F for 8-10 minutes until crispy.\n7. Serve hummus drizzled with olive oil and paprika alongside warm pita chips.",
     "ingredients": [
-      {"name": "chickpeas", "quantity": 400, "unit": "g"},
-      {"name": "tahini", "quantity": 3, "unit": "tbsp"},
-      {"name": "lemon", "quantity": 1, "unit": "count"},
-      {"name": "garlic", "quantity": 2, "unit": "count"},
-      {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
-      {"name": "pita bread", "quantity": 4, "unit": "count"}
-    ]
+      {
+        "name": "chickpeas",
+        "quantity": 400,
+        "unit": "g"
+      },
+      {
+        "name": "tahini",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "lemon",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "name": "garlic",
+        "quantity": 2,
+        "unit": "count"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 3,
+        "unit": "tbsp"
+      },
+      {
+        "name": "pita bread",
+        "quantity": 4,
+        "unit": "count"
+      }
+    ],
+    "imageName": "recipe_hummus_with_pita_chips"
   }
 ]

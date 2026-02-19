@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "tacos_al_pastor.jpg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

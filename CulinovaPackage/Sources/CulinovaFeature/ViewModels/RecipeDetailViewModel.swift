@@ -11,6 +11,7 @@ public final class RecipeDetailViewModel {
     public var instructions: String { scoredRecipe.recipe.instructions }
     public var isGenerated: Bool { scoredRecipe.recipe.isGenerated }
     public var matchPercent: Double { scoredRecipe.matchPercent }
+    public var imageName: String? { scoredRecipe.recipe.imageName }
 
     public var ingredients: [IngredientMatch] {
         let missingSet = Set(scoredRecipe.missingIngredients.map { $0.lowercased() })
