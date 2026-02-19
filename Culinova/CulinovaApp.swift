@@ -1,17 +1,21 @@
 import SwiftUI
+import CulinovaFeature
 
 @main
 struct CulinovaApp: App {
+    let persistence = PersistenceController.shared
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TabView {
+                Tab("Inventory", systemImage: "list.bullet") {
+                    InventoryListView(context: persistence.container.viewContext)
+                }
+            }
+            .environment(\.managedObjectContext, persistence.container.viewContext)
+            .task {
+                SeedRecipeLoader.seedIfNeeded(context: persistence.container.viewContext)
+            }
         }
-    }
-}
-
-struct ContentView: View {
-    var body: some View {
-        Text("Culinova")
-            .font(.largeTitle)
     }
 }

@@ -1,4 +1,4 @@
-import CoreData
+@preconcurrency import CoreData
 
 public final class PersistenceController: Sendable {
     public static let shared = PersistenceController()
@@ -6,9 +6,10 @@ public final class PersistenceController: Sendable {
 
     public let container: NSPersistentContainer
 
+    nonisolated(unsafe) private static let model: NSManagedObjectModel = createManagedObjectModel()
+
     public init(inMemory: Bool = false) {
-        let model = Self.createManagedObjectModel()
-        container = NSPersistentContainer(name: "Culinova", managedObjectModel: model)
+        container = NSPersistentContainer(name: "Culinova", managedObjectModel: Self.model)
 
         if inMemory {
             let description = NSPersistentStoreDescription()
